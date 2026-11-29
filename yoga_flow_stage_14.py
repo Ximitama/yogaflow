@@ -36,6 +36,30 @@ def normalize_duration(duration: float) -> float:
         return 0.0
     return round(float(duration), 2)
 
+# === Stage 14: Поиск дубликатов ===
+# Project: YogaFlow
+def normalize_sequence(seq: dict) -> tuple:
+    """Нормализует поля последовательности для сравнения."""
+    name = seq.get("название", "").strip().lower()
+    level = str(seq.get("уровень", "")).strip().lower()
+    duration = str(seq.get("длительность", "")).strip().lower()
+    focus = (seq.get("фокус") or "").strip().lower()
+    return (name, level, duration, focus)
+
+
+def find_duplicate_sequences(sequences: list) -> list:
+    """Находит дубликаты среди последовательностей по нормализованным полям."""
+    seen = {}
+    duplicates = []
+    for seq in sequences:
+        key = normalize_sequence(seq)
+        if key in seen:
+            duplicates.append(seq)
+        else:
+            seen[key] = seq
+    return duplicates
+
+
 
 def normalize_name(name: str) -> str:
     """Убирает лишние пробелы и приводит к нижнему регистру."""
